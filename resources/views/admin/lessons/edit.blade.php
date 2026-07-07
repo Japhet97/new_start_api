@@ -52,12 +52,15 @@
                     Update Lesson
                 </button>
                 
-                <form action="{{ route('admin.lessons.destroy', $lesson) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this lesson?');" class="inline">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="text-sm font-bold text-rose-600 hover:text-rose-500">Delete Lesson</button>
-                </form>
+                <button type="button" onclick="if(confirm('Are you sure you want to delete this lesson?')) { document.getElementById('delete-lesson-form').submit(); }" class="text-sm font-bold text-rose-600 hover:text-rose-500">
+                    Delete Lesson
+                </button>
             </div>
+        </form>
+
+        <form id="delete-lesson-form" action="{{ route('admin.lessons.destroy', $lesson) }}" method="POST" class="hidden">
+            @csrf
+            @method('DELETE')
         </form>
     </div>
 </div>

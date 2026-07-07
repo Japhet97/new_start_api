@@ -29,12 +29,15 @@
                     Update Principle
                 </button>
                 
-                <form action="{{ route('admin.principles.destroy', $principle) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this principle? All related lessons and quizzes will be removed.');" class="inline">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="text-sm font-bold text-rose-600 hover:text-rose-500">Delete Principle</button>
-                </form>
+                <button type="button" onclick="if(confirm('Are you sure you want to delete this principle? All related lessons and quizzes will be removed.')) { document.getElementById('delete-principle-form').submit(); }" class="text-sm font-bold text-rose-600 hover:text-rose-500">
+                    Delete Principle
+                </button>
             </div>
+        </form>
+
+        <form id="delete-principle-form" action="{{ route('admin.principles.destroy', $principle) }}" method="POST" class="hidden">
+            @csrf
+            @method('DELETE')
         </form>
     </div>
 </div>
